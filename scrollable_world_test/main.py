@@ -41,6 +41,10 @@ def convert_tile_coordinates(tile, radius, offset):
 def draw_world(world, radius, offset):
     for tile in world.tiles.values():
         coords = convert_tile_coordinates(tile, radius, offset)
+
+        if coords[0] + radius < 0 or coords[0] - radius > SCREEN_WIDTH or coords[1] + radius < 0 or coords[1] - radius > SCREEN_HEIGHT:
+            continue
+        
         draw_hexagon(coords, radius)
 
 
